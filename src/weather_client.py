@@ -44,7 +44,7 @@ class WeatherClient:
         self.session = requests.Session()
         self.session.headers.update(
             {
-                "User-Agent": "AgroCast-India-PlantDisease-Forecasting/2.0",
+                "User-Agent": "PhytoCast-AI/2.0",
                 "Accept": "application/json",
             }
         )

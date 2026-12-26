@@ -42,7 +42,7 @@ class GBIFClient:
         self.session = requests.Session()
         self.session.headers.update(
             {
-                "User-Agent": "AgroCast-India-PlantDisease-Forecasting/2.0 (Academic Research; contact: agrocast-india@research.org)",
+                "User-Agent": "PhytoCast-AI/2.0 (Academic Research; Plant Pathogen Forecasting Framework)",
                 "Accept": "application/json",
             }
         )

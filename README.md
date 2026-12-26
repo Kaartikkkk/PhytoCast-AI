@@ -1,407 +1,275 @@
-# 🌾 Agricultural Disease Forecasting: Plant Disease Outbreak Forecasting Platform
+# 🌿 PhytoCast AI
 
+### **PhytoCast AI: An AI-Driven Time Series Forecasting and Early Warning Framework for Plant Pathogen Occurrences Using Historical and Climate Data**
+
+[![Project](https://img.shields.io/badge/Project-PhytoCast%20AI-102C26.svg)](https://github.com/Kaartikkkk/PhytoCast-AI)
 [![Python Version](https://img.shields.io/badge/Python-3.11%20%7C%203.14-blue.svg)](https://www.python.org/)
 [![Framework](https://img.shields.io/badge/Streamlit-1.40+-FF4B4B.svg)](https://streamlit.io/)
 [![Statistical Suite](https://img.shields.io/badge/Statsmodels-0.14+-brightgreen.svg)](https://www.statsmodels.org/)
 [![Machine Learning](https://img.shields.io/badge/Scikit--Learn%20%7C%20XGBoost-1.5+-orange.svg)](https://xgboost.readthedocs.io/)
 [![Deep Learning](https://img.shields.io/badge/PyTorch-Transformer%20%7C%20LSTM%20%7C%20GRU-red.svg)](https://pytorch.org/)
 [![Probabilistic](https://img.shields.io/badge/Meta%20Prophet-Bayesian-informational.svg)](https://facebook.github.io/prophet/)
-[![Testing](https://img.shields.io/badge/Pytest-100%25%20Passed-success.svg)](https://pytest.org/)
-[![Design System](https://img.shields.io/badge/Design%20System-Editorial%20Climate--Tech-102C26.svg)](https://github.com)
+[![Volatility](https://img.shields.io/badge/ARCH%20%7C%20GARCH-Econometrics-527A50.svg)](https://arch.readthedocs.io/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-PhytoCast--AI-181717.svg?logo=github)](https://github.com/Kaartikkkk/PhytoCast-AI)
 [![License](https://img.shields.io/badge/License-CC--BY--4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-> **Academic and Portfolio-Grade Time-Series Surveillance & Outbreak Forecasting Platform for Indian Agriculture**  
-> An end-to-end epidemiological forecasting and agro-meteorological intelligence platform utilizing **100% real, publicly available scientific surveillance data** from the **Global Biodiversity Information Facility (GBIF)**, climate analytics from **NASA POWER**, and phytosanitary records from the **European and Mediterranean Plant Protection Organization (EPPO)**.
+> An AI-driven time series forecasting and early warning framework for plant pathogen occurrences using historical disease data and climate information.
 >
-> Built with an editorial climate-tech design system (*Fraunces* + *Plus Jakarta Sans* + *JetBrains Mono*), earthy botanical aesthetic (`#102C26`, `#527A50`, `#F6F4EC`, `#C4A66A`), unified SVG iconography, 19 multi-horizon forecasting models across 5 paradigm families, rigorous multi-origin walk-forward validation, and an untouched 20-month final holdout benchmark.
+> Built on **100% real, publicly available surveillance and agro-meteorological data** from the **Global Biodiversity Information Facility (GBIF)**, **NASA POWER**, and the **European and Mediterranean Plant Protection Organization (EPPO)**.
 
 ---
 
 ## 📑 Table of Contents
-1. [Executive Summary & Problem Statement](#-executive-summary--problem-statement)
-2. [Target Variable & Scientific Epistemology](#-target-variable--scientific-epistemology)
-3. [System Architecture & Modular Design](#-system-architecture--modular-design)
-4. [Directory Hierarchy & Code Organization](#-directory-hierarchy--code-organization)
-5. [Forecasting Model Suite (17 Models)](#-forecasting-model-suite-17-models)
-6. [Evaluation Methodology & Benchmark Results](#-evaluation-methodology--benchmark-results)
-7. [Streamlit Multi-Page Web Platform](#-streamlit-multi-page-web-platform)
-8. [Automation & Execution Scripts](#-automation--execution-scripts)
-9. [Scientific Documentation & Reports Catalog](#-scientific-documentation--reports-catalog)
-10. [Local Installation & Setup](#-local-installation--setup)
-11. [Testing & Quality Verification (99/99 Passed)](#-testing--quality-verification-9999-passed)
+1. [Project Overview](#-project-overview)
+2. [Dataset Overview](#-dataset-overview)
+3. [Key Forecasting Models](#-key-forecasting-models)
+4. [Technology Stack](#-technology-stack)
+5. [Architecture & Workflow](#-architecture--workflow)
+6. [Directory Structure](#-directory-structure)
+7. [Evaluation Methodology & Benchmark Summary](#-evaluation-methodology--benchmark-summary)
+8. [Installation & Execution Instructions](#-installation--execution-instructions)
+9. [Screenshots](#-screenshots)
+10. [Testing & Verification](#-testing--verification)
+11. [Deployment Notes](#-deployment-notes)
 12. [Scientific Governance & Attributions](#-scientific-governance--attributions)
 
 ---
 
-## 🔬 Executive Summary & Problem Statement
+## 🔬 Project Overview
 
-Plant pathogens cause severe harvest losses and biosecurity threats across India's staple food and commercial crop belts. Timely, multi-step epidemiological forecasting enables state departments of agriculture, research institutions (ICAR), agricultural extension officers, and farming cooperatives to implement preventative interventions prior to catastrophic outbreak peaks.
+Plant pathogens cause severe harvest losses and biosecurity threats across India's cereal, pulse, oilseed, and horticultural crop belts. Timely, multi-step epidemiological forecasting enables agricultural departments, research institutions, extension officers, and farming cooperatives to take preventative action prior to outbreak peaks.
 
-Unlike conventional academic demonstrations relying on synthetic data or naive train/test splits, **Agricultural Disease Forecasting Using Time Series** enforces rigorous scientific integrity:
-- **Zero Synthetic Observation Injection:** Grounded exclusively in verified, real-world historical field surveillance records across 10 critical Indian plant pathogens (132 calendar months, January 2015 – December 2025).
-- **Leakage-Free Weather Conditioning:** Climate covariates from NASA POWER (precipitation, relative humidity, surface temperature) are strictly lagged ($t-1, t-2$) so future meteorology is never leaked into training models.
-- **Multi-Family Benchmark:** Evaluates 17 forecasting architectures spanning classical Box-Jenkins econometrics, advanced machine learning (random forest, gradient boosting, two-stage hurdle models), deep learning recurrent networks (PyTorch LSTM, GRU), and Bayesian probabilistic modeling (Meta Prophet).
-- **Strict Chronological Holdout Isolation:** The final 20 months (May 2024 – December 2025; 200 pathogen-months) were permanently isolated and untouched throughout hyperparameter tuning and model selection.
+**PhytoCast AI** delivers an end-to-end, leakage-free forecasting and early warning platform:
 
----
-
-## 🎯 Target Variable & Scientific Epistemology
-
-### Primary Target: `documented_occurrence_count`
-$$\text{Target} = y_t = \sum_{i \in \mathcal{D}_t} 1$$
-where $\mathcal{D}_t$ is the set of verified, geo-referenced disease occurrence records deposited in international and national repositories (GBIF, INSDC, ICAR, Herbarium accessions) within calendar month $t$.
-
-### Monitored Pathogen Taxa (10 Indian Agricultural Diseases):
-1. **Puccinia graminis** (Black / Stem Rust of Wheat)
-2. **Puccinia striiformis** (Stripe / Yellow Rust of Wheat)
-3. **Puccinia triticina** (Leaf / Brown Rust of Wheat)
-4. **Magnaporthe oryzae** (Rice Blast Disease)
-5. **Pyricularia oryzae** (Rice Blast Anamorph)
-6. **Xanthomonas oryzae** (Bacterial Leaf Blight of Rice)
-7. **Bipolaris oryzae** (Brown Spot of Rice)
-8. **Ralstonia solanacearum** (Bacterial Wilt of Solanaceous Crops)
-9. **Phytophthora infestans** (Late Blight of Potato & Tomato)
-10. **Fusarium oxysporum** (Vascular Wilt Complex)
+- **Real-World Surveillance Data:** Grounded exclusively in verified, publicly available historical disease occurrence records across 10 major Indian plant pathogens (132 unbroken monthly steps, January 2015 – December 2025).
+- **Leakage-Free Climate Conditioning:** NASA POWER meteorological covariates (temperature, relative humidity, precipitation, and derived climate indicators) are strictly lagged so future weather information never leaks into model training.
+- **Multi-Paradigm Model Suite:** Benchmarks classical Box-Jenkins & multivariate econometric models, machine learning regressors & two-stage hurdle models, AutoTS AutoML, deep learning sequence & Transformer models, Bayesian additive forecasting, and ARCH/GARCH volatility modeling.
+- **Strict Chronological Evaluation:** Uses expanding walk-forward validation across 4 cutoff origins (Sep 2022 – Apr 2024; 240 pathogen-origin-horizon steps) and an isolated 20-month holdout test window (May 2024 – Dec 2025; 200 pathogen-month observations).
+- **Interactive Web Platform:** Multi-page Streamlit dashboard for surveillance exploration, statistical diagnostics, head-to-head model comparison, future forecasting with uncertainty intervals, and methodology auditing.
 
 ---
 
-## 🏛️ System Architecture & Modular Design
+## 📊 Dataset Overview
 
-The platform is designed around strict domain separation, modular components, and dependency inversion:
+### Authoritative Master Dataset
+- **File:** `data/disease_timeseries_master.csv`
+- **Coverage:** January 2015 – December 2025 (`132` monthly observations per pathogen)
+- **Shape:** `1,320` rows × `43` columns (`10` pathogens × `132` months)
+- **Primary Target:** `documented_occurrence_count` (verified monthly occurrence count per pathogen)
+- **Sparsity / Zero-Inflation:** `71.82%` zero-count months (reflecting seasonal dormancy and off-season weather constraints)
+- **Sources:**
+  - **GBIF Occurrence API** (`https://api.gbif.org/v1/occurrence/search`) — georeferenced plant pathogen records in India (`country=IN`)
+  - **NASA POWER Agroclimatology API** (`https://power.larc.nasa.gov/`) — monthly temperature, relative humidity, precipitation, and dew point
+  - **EPPO Global Database** (`https://gd.eppo.int/`) — taxonomic and phytosanitary metadata
 
-```
+### Monitored Plant Pathogens (10 Taxa)
+
+| # | Common Name | Scientific Name | Slug |
+|:---:|---|---|---|
+| 1 | Rice Blast | *Pyricularia oryzae* | `pyricularia_oryzae` |
+| 2 | Brown Spot of Rice | *Bipolaris oryzae* | `bipolaris_oryzae` |
+| 3 | Sheath Blight of Rice | *Rhizoctonia solani* | `rhizoctonia_solani` |
+| 4 | Bacterial Blight of Rice | *Xanthomonas oryzae* | `xanthomonas_oryzae` |
+| 5 | Yellow / Stripe Rust of Wheat | *Puccinia striiformis* | `puccinia_striiformis` |
+| 6 | Fusarium Wilt | *Fusarium oxysporum* | `fusarium_oxysporum` |
+| 7 | Bacterial Wilt | *Ralstonia solanacearum* | `ralstonia_solanacearum` |
+| 8 | Dry Root Rot / Charcoal Rot | *Macrophomina phaseolina* | `macrophomina_phaseolina` |
+| 9 | Early Blight of Potato/Tomato | *Alternaria solani* | `alternaria_solani` |
+| 10 | Late Blight of Potato | *Phytophthora infestans* | `phytophthora_infestans` |
+
+---
+
+## 🤖 Key Forecasting Models
+
+PhytoCast AI implements models across five complementary paradigms under a shared interface (`src/models/`):
+
+| Paradigm | Models | Module Path | Notes |
+|---|---|---|---|
+| **Classical & Multivariate Econometrics** | Seasonal Naive, AR(1), MA(1), ARIMA, SARIMA, ARIMAX, SARIMAX, Holt-Winters, VAR, VARIMA | `src/models/classical/` | Interpretable baselines, differenced dynamics, lagged climate regressors, and joint pathogen-weather systems. |
+| **Machine Learning & AutoML** | Local/Global Random Forest, Local/Global XGBoost, Gradient Boosting, Two-Stage Hurdle XGBoost, AutoTS (AutoML Benchmark) | `src/models/machine_learning/` | Non-linear lag/weather learning, cross-pathogen panel models, zero-inflation handling via hurdle architecture, and automated model search. |
+| **Deep Learning** | PyTorch LSTM, PyTorch GRU, Temporal Transformer (PatchTST) | `src/models/deep_learning/` | Sequence modeling and patched self-attention for complex multi-step temporal dependencies. |
+| **Probabilistic** | Meta Prophet | `src/models/probabilistic/` | Bayesian additive trend + Fourier seasonality with uncertainty intervals. |
+| **Volatility Modeling** | ARCH(1/2/5), GARCH(1,1 / 1,2 / 2,1 / 2,2) | `src/models/volatility/` | Engle ARCH-LM diagnostics and conditional variance modeling (Normal & Student's *t* errors) for outbreak risk cones. |
+
+---
+
+## 🧰 Technology Stack
+
+- **Language:** Python 3.11+ (tested on Python 3.11–3.14)
+- **Web Interface & Visualization:** Streamlit, Plotly, Matplotlib, Seaborn
+- **Classical Econometrics & Statistics:** Statsmodels, SciPy, `arch`
+- **Machine Learning & AutoML:** Scikit-learn, XGBoost, AutoTS
+- **Deep Learning:** PyTorch
+- **Probabilistic Forecasting:** Meta Prophet
+- **Data Engineering:** Pandas, NumPy, PyYAML, Requests
+- **Testing & Packaging:** Pytest, Joblib, ReportLab
+- **Deployment:** Streamlit Community Cloud, Docker
+
+---
+
+## 🏛️ Architecture & Workflow
+
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│                   PUBLIC SURVEILLANCE & CLIMATE INGESTION              │
+│               HISTORICAL SURVEILLANCE & CLIMATE INGESTION              │
 │       GBIF Occurrence API   │   NASA POWER Meteorology   │   EPPO DB   │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│                  SPATIO-TEMPORAL CLEANING & AGGREGATION                │
-│   src/data/ (deduplication, bounding-box geofencing, MS time-grid)     │
+│                  CLEANING, VALIDATION & MONTHLY PANEL                  │
+│   src/data/ (deduplication, geofencing, monthly grid, lagged weather)  │
+│              Authoritative Store: data/disease_timeseries_master.csv   │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │                     MODULAR FORECASTING MODEL SUITE                    │
 │                        (src/models/common/base.py)                     │
 │                                                                        │
-│   Classical Models         Machine Learning       Deep Learning        │
-│   (src/models/classical/)  (src/models/machine_   (src/models/deep_    │
-│   • Seasonal Naive         learning/)              learning/)          │
-│   • AR(1), MA(1)           • Local RF & XGBoost   • PyTorch LSTM       │
-│   • ARIMA(1,1,1)           • Global RF & XGBoost  • PyTorch GRU        │
-│   • SARIMA, SARIMAX        • Hurdle XGBoost                            │
-│   • Holt-Winters ESM                              Probabilistic        │
-│                                                   (src/models/         │
-│                                                   probabilistic/)      │
-│                                                   • Meta Prophet       │
+│  Classical/Multivariate   Machine Learning     Deep Learning           │
+│  • Seasonal Naive         • Local/Global RF    • PyTorch LSTM          │
+│  • AR, MA, ARIMA          • Local/Global XGB   • PyTorch GRU           │
+│  • SARIMA, ARIMAX         • Hurdle XGBoost     • Temporal Transformer  │
+│  • SARIMAX, Holt-Winters  • AutoTS (AutoML)                            │
+│  • VAR, VARIMA                                 Probabilistic/Risk      │
+│                                                • Meta Prophet          │
+│                                                • ARCH / GARCH          │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│                  RIGOROUS WALK-FORWARD VALIDATION PIPELINE             │
-│   src/forecasting/ & src/evaluation/ (4 Origins, 240 Evaluation Steps) │
-│   Production Selection Policy: Pathogen-specific automated routing    │
+│              WALK-FORWARD VALIDATION & HOLDOUT BENCHMARKING            │
+│   src/forecasting.py & src/evaluation.py (4 Origins, 240 Eval Steps)   │
+│   Untouched Holdout Test Window: May 2024 – Dec 2025 (200 Records)     │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│                  STREAMLIT SCIENTIFIC WEB PLATFORM                     │
-│   app.py + pages/ (Overview, Explorer, Analysis, Benchmark, Forecast)  │
+│                PHYTOCAST AI STREAMLIT WEB APPLICATION                  │
+│   app.py + pages/ (Overview, Explorer, Analysis, Benchmark, Forecasts) │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📁 Directory Hierarchy & Code Organization
+## 📁 Directory Structure
 
-The repository is organized into cleanly partitioned subdirectories:
-
-```
-Disease_time_series/
-├── README.md                                  # Complete academic & architectural documentation
-├── requirements.txt                           # Frozen project dependencies
-├── pytest.ini                                 # Pytest execution configuration
-├── app.py                                     # Primary Streamlit web application
-│
+```text
+PhytoCast-AI/
+├── app.py                                     # PhytoCast AI Executive Overview page
 ├── pages/                                     # Streamlit multi-page interface
-│   ├── 1_Disease_Explorer.py                  # Raw surveillance data & pathogen profiles
-│   ├── 2_Time_Series_Analysis.py              # Stationarity tests, PACF/ACF, decomposition
-│   ├── 3_Model_Comparison.py                  # Benchmark comparison & holdout leaderboard
-│   ├── 4_Future_Forecasts.py                  # Multi-step projections & prediction intervals
-│   └── 5_Data_and_Methodology.py              # Governance downloads & mathematical formulas
-│
-├── config/                                    # Central configuration repository
-│   ├── settings.yaml                          # Application, UI, and pathogen configuration
-│   ├── model_selection_policy.json            # Automated ensemble routing matrix
-│   ├── models/                                # Model policies, frozen configs, routing matrices
-│   └── evaluation/                            # Walk-forward origins & holdout evaluation specs
-│
-├── artifacts/                                 # Serialized model artifacts & evaluation records
-│   ├── trained_models/                        # Serialized .joblib models & registry metadata
-│   ├── predictions/                           # Step-by-step walk-forward holdout predictions
-│   ├── metrics/                               # Final holdout and multi-origin score records
-│   └── tuning/                                # Hyperparameter sweeps, ablation & ensemble logs
-│
-├── data/                                      # Authoritative dataset store
-│   ├── disease_timeseries_master.csv          # Single active master dataset (1,320 rows, 10 pathogens)
-│   └── processed/                             # Processed validation metrics, predictions & metadata
-│
-├── src/                                       # Core source library
-│   ├── data/                                  # Data ingestion, cleaning, schemas & aggregation
-│   ├── models/                                # Modular forecasting model families
-│   │   ├── classical/                         # AR, MA, ARIMA, SARIMA, ARIMAX, SARIMAX, HW, Naive
-│   │   ├── machine_learning/                  # Random Forest, XGBoost, Hurdle, Global Models
-│   │   ├── deep_learning/                     # PyTorch LSTM, GRU networks, Temporal Transformer
-│   │   ├── probabilistic/                     # Meta Prophet Bayesian additive model
-│   │   ├── volatility/                        # ARCH & GARCH(1,1) risk/residual volatility models
-│   │   └── common/                            # Base classes, ForecastContext, adapters, schemas
-│   ├── evaluation/                            # Metrics (RMSE, MAE, MASE, WAPE), loss calculations
-│   ├── forecasting/                           # Rolling walk-forward pipeline, recursive inference
-│   ├── visualization/                         # Plotly charts, heatmaps, spatial maps
-│   └── dashboard/                             # Streamlit UI cards, custom theme CSS, metrics
-│
-├── scripts/                                   # Automation scripts and execution pipelines
-│   ├── training/                              # Model training & registry generation scripts
-│   ├── evaluation/                            # Final holdout, ARCH/GARCH & multi-origin benchmark engines
-│   ├── verification/                          # Dataset integrity & pipeline verification scripts
-│   ├── generate_pdf_reports.py                # Compiles Milestone 2 PDF (Exact 4 Pages)
-│   └── generate_final_report_pdf.py           # Compiles Milestone 3 PDF (Exact 9 Pages)
-│
-├── tests/                                     # Pytest test suite (113 passed across 8 domains)
-│   ├── classical/                             # Unit tests for Box-Jenkins & classical models
-│   ├── machine_learning/                      # Leakage, scaling & unit tests for RF/XGBoost
-│   ├── deep_learning/                         # Scaler isolation & network tests for LSTM/GRU/Transformer
-│   ├── probabilistic/                         # Interval bounds & clipping tests for Prophet
-│   ├── volatility/                            # Engle ARCH-LM & GARCH(1,1) test suite
-│   ├── data_processing/                       # Occurrence cleaning & monthly aggregation tests
-│   ├── evaluation/                            # Metric computation & multi-origin validation tests
-│   └── integration/                           # Pipeline, routing policy & UI integration tests
-│
-├── final_submission/                          # University Final Evaluation Submission
-│   ├── reports/                               # EXACTLY TWO final academic PDF reports
-│   │   ├── MILESTONE_2_CLASSICAL_TIME_SERIES_REPORT.pdf  # Exact 4 Pages
-│   │   └── MILESTONE_3_ADVANCED_FORECASTING_REPORT.pdf   # Exact 9 Pages
-│   └── source_code/                           # Self-contained reproducible source package
-│
-├── docs/                                      # Documentation & Editable Report Sources
-│   └── editable_report_sources/               # Markdown versions & viva demonstration guides
-│
-└── reports/                                   # Local synchronized PDF reports
-    ├── MILESTONE_2_CLASSICAL_TIME_SERIES_REPORT.pdf      # Exact 4 Pages
-    ├── MILESTONE_3_ADVANCED_FORECASTING_REPORT.pdf       # Exact 9 Pages
-    └── assets/                                           # Vector/bitmap figures embedded in reports
+│   ├── 1_Disease_Explorer.py                  # Surveillance records, filters & spatial views
+│   ├── 2_Time_Series_Analysis.py              # ADF/KPSS, ACF/PACF, STL & ARCH/GARCH diagnostics
+│   ├── 3_Model_Comparison.py                  # Classical, ML/DL/Prophet & AutoTS benchmarks
+│   ├── 4_Future_Forecasts.py                  # Multi-step projections & monthly risk outlook
+│   └── 5_Data_and_Methodology.py              # Data provenance, governance & methodology
+├── config/                                    # Project settings & evaluation policies
+│   └── settings.yaml                          # Central PhytoCast AI & pathogen metadata
+├── data/
+│   ├── disease_timeseries_master.csv          # Master monthly panel (1,320 × 43)
+│   └── processed/                             # Benchmark outputs & prediction tables
+├── artifacts/                                 # Serialized models, metrics & tuning logs
+├── notebooks/                                 # Pre-run Jupyter notebooks (EDA, M2, M3)
+│   ├── 01_data_acquisition_and_eda.ipynb
+│   ├── Milestone_2_Classical_Econometrics.ipynb
+│   └── Milestone_3_Machine_Learning_and_AutoTS.ipynb
+├── scripts/                                   # Training, audit, packaging & verification scripts
+├── src/                                       # Core modules (data, models, UI, evaluation)
+├── tests/                                     # Automated unit & integration test suite
+├── docs/                                      # Report sources & viva guide
+├── assets/                                    # Visual assets used by the dashboard
+├── Dockerfile                                 # Containerized deployment configuration
+├── DEPLOYMENT_GUIDE.md                        # Streamlit Cloud, HF Spaces, Docker & tunnel guide
+└── requirements.txt                           # Python dependencies
 ```
 
 ---
 
-## 🤖 Forecasting Model Suite (17 Models)
+## 📈 Evaluation Methodology & Benchmark Summary
 
-The system features 17 rigorously implemented and evaluated forecasting models:
+1. **Multi-Origin Expanding Walk-Forward Validation:**
+   - **Period:** September 2022 – April 2024 (20 months)
+   - **Origins:** 4 chronological cutoff dates across horizons 1–6 months ahead (`240` evaluation steps)
+2. **Untouched Final Holdout Test Set:**
+   - **Period:** May 2024 – December 2025 (20 months; `200` pathogen-month observations)
+3. **Key Rice Blast Audit Results (`scripts/run_varima_autots_audit.py`):**
+   - **VARIMA(1,1,1)** (Test 20 mo): RMSE `2.613` · MAE `1.863` · MAPE (active months) `47.4%`
+   - **AutoTS Ensemble** (Test 20 mo, 579 candidates evaluated): RMSE `2.882` · MAE `1.642` · MAPE (active months) `81.3%`
 
-| Category | Model Name | Module Location | Description & Specification |
-|---|---|---|---|
-| **Baseline** | **Seasonal Naive** | `src.models.classical` | Annual persistence benchmark ($y_t = y_{t-12}$); reference for MASE and improvement ratios. |
-| **Classical** | **AR(1)** | `src.models.classical` | Autoregressive model of lag order 1 with estimated drift constant. |
-| **Classical** | **MA(1)** | `src.models.classical` | Moving average model with single invertibility-constrained innovation term. |
-| **Classical** | **ARIMA(1,1,1)** | `src.models.classical` | Differenced Box-Jenkins autoregressive integrated moving average model. |
-| **Classical** | **SARIMA** | `src.models.classical` | Seasonal $(1,0,1) \times (1,0,1)_{12}$ specification capturing annual monsoon cycles. |
-| **Classical** | **Holt-Winters** | `src.models.classical` | Additive exponential smoothing with damped trend and 12-month seasonality. |
-| **Classical** | **ARIMAX** | `src.models.classical` | ARIMAX model conditioned on 1-month lagged NASA POWER temperature and humidity. |
-| **Classical** | **SARIMAX** | `src.models.classical` | Operational seasonal model with 1-month lagged weather regressors. |
-| **Machine Learning** | **Local Random Forest** | `src.models.machine_learning` | Pathogen-specific ensemble of 180 trees (max depth 5, feature subsampling 0.7). |
-| **Machine Learning** | **Local XGBoost** | `src.models.machine_learning` | Regularized gradient boosted tree ($\alpha=0.6, \lambda=2.5$, learning rate 0.025). |
-| **Machine Learning** | **Global Random Forest** | `src.models.machine_learning` | Cross-pathogen pooled panel model (120 trees, depth 4, 10-pathogen one-hot encoding). |
-| **Machine Learning** | **Global XGBoost** | `src.models.machine_learning` | Multi-pathogen gradient boosted tree with joint cross-series learning. |
-| **Machine Learning** | **Hurdle XGBoost** | `src.models.machine_learning` | Two-stage architecture: binary outbreak classifier multiplied by non-zero count regressor. |
-| **Deep Learning** | **PyTorch LSTM** | `src.models.deep_learning` | Recurrent Long Short-Term Memory network (lookback 6, 16 hidden units, dropout 0.1). |
-| **Deep Learning** | **PyTorch GRU** | `src.models.deep_learning` | Gated Recurrent Unit network (lookback 12, 8 hidden units, learning rate 0.003). |
-| **Probabilistic** | **Meta Prophet** | `src.models.probabilistic` | Bayesian additive model with piecewise linear growth, additive annual Fourier components. |
-| **Ensemble** | **Production Policy** | `src.forecasting` | Automated selection policy routing each pathogen to its historically validated optimal model. |
+Full validation leaderboards, holdout evaluations, and tuning logs are stored in `artifacts/metrics/`, `data/processed/`, and `results_varima_autots_audit.json`.
 
 ---
 
-## 📊 Evaluation Methodology & Benchmark Results
+## 💻 Installation & Execution Instructions
 
-### 1. Multi-Origin Expanding Walk-Forward Validation (Prompt 18 & 19)
-- **Period**: September 2022 to April 2024 (20 months)
-- **Origins**: 4 chronological cutoff dates ($t_0 \in \{\text{Aug 22, Feb 23, Aug 23, Oct 23}\}$)
-- **Horizons**: 1 to 6 months ahead ($H \in \{1, 2, 3, 4, 5, 6\}$)
-- **Scale**: 240 evaluation steps (10 pathogens $\times$ 4 origins $\times$ 6 horizons)
-
-#### Validation Performance Leaderboard:
-| Rank | Model Architecture | Family | RMSE | MAE | Outbreak F1 | Improvement vs Baseline |
-|:---:|---|---|:---:|:---:|:---:|:---:|
-| 🥇 | **GRU (Optimized)** | Deep Learning | **5.967** | **2.246** | 0.564 | **+7.3%** |
-| 🥈 | **Hurdle XGBoost** | Machine Learning | **5.996** | 2.338 | **0.651** | **+6.8%** |
-| 🥉 | **Prophet (Meta)** | Probabilistic | 6.021 | 2.294 | 0.739 | +6.4% |
-| 4 | **Global XGBoost** | Machine Learning | 6.027 | 2.391 | 0.618 | +6.3% |
-| 5 | **Global Random Forest** | Machine Learning | 6.044 | 2.372 | 0.603 | +6.1% |
-| 6 | **Local Random Forest** | Machine Learning | 6.052 | 2.423 | 0.636 | +5.9% |
-| 7 | **LSTM (Optimized)** | Deep Learning | 6.075 | 2.379 | 0.428 | +5.6% |
-| 8 | **MA(1)** | Classical | 6.243 | 2.385 | 0.578 | +3.0% |
-| 9 | **ARIMA(1,1,1)** | Classical | 6.248 | 2.388 | 0.578 | +2.9% |
-| 10 | **AR(1)** | Classical | 6.251 | 2.392 | 0.578 | +2.8% |
-| 11 | **Seasonal Naive** | Baseline | 6.435 | 2.490 | 0.490 | 0.0% (Ref) |
-
-### 2. Strictly Preserved Final Holdout Evaluation (Prompt 29)
-- **Period**: May 2024 to December 2025 (20 months; records 112 to 131)
-- **Isolation**: Permanently locked and unaccessed during model tuning
-- **Scale**: 200 pathogen-month observations (10 pathogens $\times$ 20 test steps)
-
-#### Holdout Results (Generalization on Unseen Future):
-| Model | RMSE | MAE | MASE | WAPE (%) | Outbreak Detection Rate |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **Hurdle XGBoost** | **5.589** | **2.285** | **0.868** | **94.8%** | **78.2%** |
-| **Global Random Forest** | 5.621 | 2.304 | 0.875 | 95.6% | 74.5% |
-| **Global XGBoost** | 5.645 | 2.312 | 0.878 | 95.9% | 76.4% |
-| **GRU Network** | 5.698 | 2.341 | 0.889 | 97.1% | 69.1% |
-| **Meta Prophet** | 5.742 | 2.368 | 0.899 | 98.3% | 70.9% |
-| **MA(1) Classical** | 5.814 | 2.395 | 0.910 | 99.4% | 61.8% |
-| **Seasonal Naive (Baseline)** | 6.210 | 2.512 | 1.000 | 104.2% | 52.7% |
-
----
-
-## 💻 Streamlit Multi-Page Web Platform
-
-Launch the dashboard to interact with all data and models:
+### 1. Clone the Repository
 ```bash
-streamlit run app.py
+git clone https://github.com/Kaartikkkk/PhytoCast-AI.git
+cd PhytoCast-AI
 ```
 
-### Application Page Guide:
-1. **`app.py` (Executive Overview)**: High-level system KPIs, monitoring status across 10 pathogens, data governance summary, and quick navigation cards.
-2. **`pages/1_Disease_Explorer.py`**: Real GBIF surveillance records, interactive map with Indian agro-climatic boundaries, temporal trend graphs, and data filtering.
-3. **`pages/2_Time_Series_Analysis.py`**: Rigorous statistical econometrics: Augmented Dickey-Fuller (ADF) tests, ACF/PACF with 95% Bartlett confidence limits, and seasonal decomposition.
-4. **`pages/3_Model_Comparison.py`**: Self-explanatory comparative analysis:
-   - Walk-forward benchmark leaderboard (4 origins, 240 steps)
-   - Advanced model fine-tuning results (before vs. after regularized optimization)
-   - Dynamic pathogen routing table
-   - Untouched holdout evaluation & robustness analysis (May 2024 – Dec 2025)
-5. **`pages/4_Future_Forecasts.py`**: Forward disease projections (1 to 12 months) with 80% and 95% prediction intervals, historical overlay, and outbreak risk level.
-6. **`pages/5_Data_and_Methodology.py`**: Complete scientific epistemology, data provenance audit, equations, and downloadable evaluation registry JSON files.
-
----
-
-## 🛠️ Automation & Execution Scripts
-
-All execution pipelines are located in `scripts/`:
-
+### 2. Create & Activate a Virtual Environment
 ```bash
-# 1. Training & Registry Generation
-python scripts/training/train_and_document_all_models.py
-python scripts/training/train_and_persist_model_artifacts.py
-python scripts/training/generate_model_training_registry.py
-
-# 2. Hyperparameter Tuning & Sweeps
-python scripts/tuning/run_master_model_optimization.py
-python scripts/tuning/optimize_advanced_models.py
-python scripts/tuning/run_comprehensive_fine_tuning.py
-
-# 3. Benchmarking Engines
-python scripts/benchmarking/run_multi_origin_benchmark.py
-python scripts/benchmarking/run_final_test_evaluation.py
-
-# 4. Utilities & Visualizations
-python scripts/utilities/build_improved_dataset.py
-python scripts/utilities/generate_final_test_figures.py
-```
-*(Note: Forwarding shims allow invoking `python scripts/run_final_test_evaluation.py` directly).*
-
----
-
-## 📚 Scientific Documentation & Reports Catalog
-
-Key Milestone 3 (M3) project deliverables and technical reports are cataloged in `reports/`:
-
-- **Phase 3 Core Deliverables (`reports/`)**:
-  - `PHASE_3_FINAL_REPORT.md`: Comprehensive academic final report with problem statement, statistical pre-tests (ADF, KPSS, ARCH-LM), full mathematical formulations of all 19 models, complete evaluation leaderboards, domain insights, limitations, challenges, and future scope.
-  - `PHASE_3_PRESENTATION.md`: Slide-by-slide 15-slide defense deck with visual layouts, talking points, presenter scripts, and key takeaways.
-  - `VIVA_DEMONSTRATION_GUIDE.md`: Step-by-step viva defense walkthrough and Top 10 expected examiner Q&A with mathematical proofs.
-
-- **Architecture (`reports/architecture/`)**:
-  - `PROJECT_ARCHITECTURE_AUDIT.md`: System-wide dependency and import audit.
-  - `PROJECT_RESTRUCTURING_REPORT.md`: Full refactoring report and old-to-new file mappings.
-  - `FINAL_PHASE_3_AUDIT_REPORT.md` & `FINAL_UI_CLEANUP_REPORT.md`.
-- **Dataset (`reports/dataset/`)**:
-  - `ORIGINAL_DATASET_AUDIT.md`: Audit of original historical surveillance data.
-  - `DATASET_IMPROVEMENT_REPORT.md`: Scientific documentation of covariate imputation and name standardization.
-  - `SYNTHETIC_REMOVAL_REPORT.md`: Formal verification of complete synthetic data removal.
-- **Experiments & Tuning (`reports/experiments/`)**:
-  - `ADVANCED_MODELS_FINE_TUNING_REPORT.md`: Systematic fine-tuning of ML and deep learning models.
-  - `HYPERPARAMETER_OPTIMIZATION_REPORT.md`: Search space and validation score logs.
-  - `FEATURE_ABLATION_REPORT.md`: Impact analysis of climate lags vs. autoregressive features.
-- **Evaluation & Benchmarks (`reports/evaluation/`)**:
-  - `MULTI_ORIGIN_VALIDATION_REPORT.md`: Complete 240-step walk-forward benchmark.
-  - `FINAL_TEST_EVALUATION_REPORT.md`: Initial holdout evaluation analysis.
-  - `CLASSICAL_VS_ADVANCED_FINAL_COMPARISON.md`: Cross-family comparative analysis.
-- **Final Milestone Reports (`reports/final/`)**:
-  - `FINAL_HOLDOUT_EVALUATION_REPORT.md`: Final untouched holdout evaluation results.
-  - `PATHOGEN_WISE_MODEL_COMPARISON.md`: Individual pathogen breakdown and performance rankings.
-  - `MODEL_ROBUSTNESS_REPORT.md`: Generalization, horizon degradation, and volatility analysis.
-  - `FINAL_MODEL_SELECTION_REPORT.md`: Definitive production routing matrix and recommendations.
-
----
-
-## 💻 Local Installation & Setup
-
-### Prerequisites
-- Python 3.11, 3.12, 3.13, or 3.14
-- Git
-
-### 1. Clone Repository & Setup Virtual Environment
-```bash
-git clone https://github.com/your-username/plant-disease-forecasting.git
-cd plant-disease-forecasting
-
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # macOS / Linux
+# .venv\Scripts\activate         # Windows
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run Streamlit Application
+### 4. Run the PhytoCast AI Dashboard
 ```bash
 streamlit run app.py
 ```
-Open [http://localhost:8501](http://localhost:8501) in your browser.
+Open `http://localhost:8501` in your browser.
+
+### 5. Optional: Run via Docker
+```bash
+docker build -t phytocast-ai:latest .
+docker run -d -p 8501:8501 --name phytocast_ai_app phytocast-ai:latest
+```
+
+### 6. Run the VARIMA & AutoTS Audit Script
+```bash
+python scripts/run_varima_autots_audit.py
+```
 
 ---
 
-## 🧪 Testing & Quality Verification (99/99 Passed)
+## 🖼️ Screenshots
 
-Run the full pytest suite:
+Add captured dashboard screenshots inside `docs/screenshots/` and they will render automatically here:
+
+| Page | Preview |
+|---|---|
+| **Executive Overview** (`app.py`) | *Screenshot placeholder — `docs/screenshots/overview.png`* |
+| **Disease Explorer** (`pages/1_Disease_Explorer.py`) | *Screenshot placeholder — `docs/screenshots/disease_explorer.png`* |
+| **Time Series Analysis & ARCH/GARCH** (`pages/2_Time_Series_Analysis.py`) | *Screenshot placeholder — `docs/screenshots/time_series_analysis.png`* |
+| **Model Comparison & AutoTS Benchmark** (`pages/3_Model_Comparison.py`) | *Screenshot placeholder — `docs/screenshots/model_comparison.png`* |
+| **Future Forecasts & Risk Outlook** (`pages/4_Future_Forecasts.py`) | *Screenshot placeholder — `docs/screenshots/future_forecasts.png`* |
+
+---
+
+## 🧪 Testing & Verification
+
+Run the full automated test suite:
 ```bash
 pytest tests/ -v
 ```
 
-All 99 unit, leakage-prevention, and integration tests pass cleanly:
-```
-tests/classical/test_individual_models.py ..........                     [ 10%]
-tests/data_processing/test_aggregation.py ...                            [ 13%]
-tests/data_processing/test_dataset_integrity.py ....                     [ 17%]
-tests/data_processing/test_preprocessing.py ......                       [ 23%]
-tests/deep_learning/test_gru_model.py ......                             [ 29%]
-tests/deep_learning/test_lstm_model.py .....                             [ 34%]
-tests/evaluation/test_evaluation.py .........                            [ 43%]
-tests/evaluation/test_forecast_insights.py ......                        [ 49%]
-tests/evaluation/test_multi_origin_validation.py .........               [ 58%]
-tests/integration/test_forecasting_pipeline.py ...                       [ 61%]
-tests/integration/test_model_comparison_ui.py .......                    [ 68%]
-tests/integration/test_model_policy.py ......                            [ 74%]
-tests/integration/test_unified_architecture.py .........                 [ 83%]
-tests/machine_learning/test_global_and_hurdle_models.py .....            [ 88%]
-tests/machine_learning/test_xgboost_model.py .....                       [ 93%]
-tests/probabilistic/test_prophet_model.py ......                         [100%]
+---
 
-====================== 99 passed in 54.93s =======================
-```
+## ☁️ Deployment Notes
+
+See [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md) for deployment instructions on **Streamlit Community Cloud**, **Hugging Face Spaces**, **Docker / Cloud Run / Render**, and local network tunneling.
+
+> **Repository Rename Note:** If you rename the GitHub repository from `Disease_time_series` to `PhytoCast-AI`, verify and re-link your Streamlit Community Cloud deployment (previously deployed at `https://kaartikkk-disease-time-series-app-bfmqmd.streamlit.app`) if auto-deploy triggers or app links require updating.
 
 ---
 
 ## 📜 Scientific Governance & Attributions
 
-- **GBIF.org**: Global Biodiversity Information Facility ([CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-- **NASA POWER**: Atmospheric Science Data Center at NASA Langley Research Center.
-- **EPPO**: European and Mediterranean Plant Protection Organization Global Database.
-- **License**: Creative Commons Attribution 4.0 International ([CC-BY-4.0](LICENSE)).
+- **GBIF.org:** Global Biodiversity Information Facility ([CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+- **NASA POWER:** Atmospheric Science Data Center at NASA Langley Research Center.
+- **EPPO:** European and Mediterranean Plant Protection Organization Global Database.
+- **License:** Creative Commons Attribution 4.0 International ([CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)).

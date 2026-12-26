@@ -1,7 +1,7 @@
 """Page 3: Model Comparison — Benchmark Classical Econometrics & Modern Forecasters.
 
 Structured to match exact visual mockup specification:
-1. Shared Top Navigation Bar (AgriForecast standard)
+1. Shared Top Navigation Bar (PhytoCast AI standard)
 2. Editorial Hero Card (Crop ear artwork on right)
 3. Filter Toolbar Card (Disease dropdown, Protocol dropdown, Horizon slider, Re-Run button)
 4. Overall Winner & Key Takeaways Card (3-column layout: Winner, Key Takeaways, RMSE Score)
@@ -55,7 +55,7 @@ from src.ui_helpers import (
 )
 
 st.set_page_config(
-    page_title="Model Comparison — AgriForecast",
+    page_title="Model Comparison — PhytoCast AI",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -376,7 +376,7 @@ if "adv" in q_view:
 elif "both" in q_view:
     default_pill = opt_both
 
-# Inject custom CSS to make Streamlit pills look beautiful and match AgriForecast branding
+# Inject custom CSS to make Streamlit pills look beautiful and match PhytoCast AI branding
 st.markdown(
     """
     <style>

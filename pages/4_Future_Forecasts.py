@@ -1,7 +1,7 @@
 """Page 4: Future Forecasts — Out-of-Sample Surveillance Projections & Monthly Risk Outlook.
 
 Structured to match exact visual mockup specification:
-1. Shared Top Navigation Bar (AgriForecast standard)
+1. Shared Top Navigation Bar (PhytoCast AI standard)
 2. Editorial Hero Card (Crop ear artwork on right)
 3. Filter Toolbar Card (Disease dropdown, Model dropdown, Horizon slider)
 4. Metadata Banner (Verified Cutoff & Forward Period with Origin badge)
@@ -85,7 +85,7 @@ from src.ui_helpers import (
 )
 
 st.set_page_config(
-    page_title="Future Forecasts — AgriForecast",
+    page_title="Future Forecasts — PhytoCast AI",
     layout="wide",
     initial_sidebar_state="collapsed",
 )

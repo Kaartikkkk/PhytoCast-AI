@@ -55,7 +55,7 @@ def calc_metrics(y_true, y_pred):
 
 def main():
     print("=" * 78)
-    print("    AGRIFORECAST EMPIRICAL RUN AUDIT: VARIMA & AUTOTS ON RICE BLAST")
+    print("    PHYTOCAST AI EMPIRICAL RUN AUDIT: VARIMA & AUTOTS ON RICE BLAST")
     print("=" * 78)
 
     df = pd.read_csv("data/disease_timeseries_master.csv")

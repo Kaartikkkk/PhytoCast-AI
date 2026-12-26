@@ -1,4 +1,4 @@
-"""Agricultural Disease Forecasting Using Time Series — Custom SVG Icon System.
+"""PhytoCast AI — Custom SVG Icon System.
 
 Consistent stroke-based iconography tailored for agricultural intelligence,
 climate-tech, and scientific time-series platforms.

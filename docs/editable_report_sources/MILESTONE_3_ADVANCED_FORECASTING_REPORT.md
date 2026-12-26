@@ -1,4 +1,4 @@
-# AgriForecast: Time Series Forecasting and Volatility Modeling for Crop Disease Outbreaks — Milestone 3 Report
+# PhytoCast AI: An AI-Driven Time Series Forecasting and Early Warning Framework for Plant Pathogen Occurrences Using Historical and Climate Data — Milestone 3 Report
 
 **Course:** CSET 369 — Time Series Analysis & Forecasting  
 **Author:** Kartik Lamba  
@@ -11,12 +11,12 @@
 **Milestone Focus:** Milestone 3 / Phase 3 — Advanced Machine Learning, Deep Sequence Models, Transformers & Volatility  
 **Format:** IEEE Research Paper Standard (Pages $\le 10$, Exact 9 Pages)  
 **Live Application:** [https://kaartikkk-disease-time-series-app-bfmqmd.streamlit.app](https://kaartikkk-disease-time-series-app-bfmqmd.streamlit.app)  
-**Repository:** [https://github.com/Kaartikkkk/Disease_time_series](https://github.com/Kaartikkkk/Disease_time_series)  
+**Repository:** [https://github.com/Kaartikkkk/PhytoCast-AI](https://github.com/Kaartikkkk/PhytoCast-AI)  
 
 ---
 
 ### Abstract
-*Crop disease outbreaks cause severe harvest losses across India, threatening farmer income and food security. Today, farmers detect disease only after seeing physical leaf damage, which is often too late for effective treatment. In this project, called AgriForecast, we build an early warning forecasting system that predicts disease outbreaks 1 to 6 months in advance. We track 10 major Indian crop diseases over an unbroken 11-year monthly timeline (January 2015 to December 2025, 1,320 total records) combining GBIF field records with NASA weather satellites. We implement and evaluate 19 different models across three families: classical statistical models (ARIMA, SARIMA), machine learning trees (Random Forest, Hurdle XGBoost), and deep neural networks (PyTorch LSTM, PatchTST Transformer), along with GARCH volatility cones. Statistical tests show that 70% of crop diseases follow predictable seasonal cycles rather than random walks. On unseen holdout test data, our PatchTST Transformer achieves the best performance with an RMSE of 4.149 (a 3.7% improvement over the best classical model), while Hurdle XGBoost effectively handles dry off-season months where zero cases occur. GARCH(1,1) calculates dynamic risk cones to help government agencies order fungicides before market prices spike. The platform is deployed live on Streamlit Cloud and validated by 113 automated tests.*
+*Crop disease outbreaks cause severe harvest losses across India, threatening farmer income and food security. Today, farmers detect disease only after seeing physical leaf damage, which is often too late for effective treatment. In this project, called PhytoCast AI, we build an early warning forecasting system that predicts disease outbreaks 1 to 6 months in advance. We track 10 major Indian crop diseases over an unbroken 11-year monthly timeline (January 2015 to December 2025, 1,320 total records) combining GBIF field records with NASA weather satellites. We implement and evaluate 19 different models across three families: classical statistical models (ARIMA, SARIMA), machine learning trees (Random Forest, Hurdle XGBoost), and deep neural networks (PyTorch LSTM, PatchTST Transformer), along with GARCH volatility cones. Statistical tests show that 70% of crop diseases follow predictable seasonal cycles rather than random walks. On unseen holdout test data, our PatchTST Transformer achieves the best performance with an RMSE of 4.149 (a 3.7% improvement over the best classical model), while Hurdle XGBoost effectively handles dry off-season months where zero cases occur. GARCH(1,1) calculates dynamic risk cones to help government agencies order fungicides before market prices spike. The platform is deployed live on Streamlit Cloud and validated by 113 automated tests.*
 
 **Index Terms—** Crop disease forecasting, Time series analysis, PyTorch LSTM, PatchTST, Hurdle XGBoost, GARCH volatility, Bennett University.
 
@@ -56,7 +56,7 @@ Over the years, researchers have tried different mathematical methods to forecas
 2. **Machine Learning Tree Models:** Breiman [3] introduced Random Forests, which combine many decision trees to make stable predictions. Chen and Guestrin [4] developed XGBoost, which trains trees sequentially to correct earlier errors. While decision trees are great at catching non-linear weather thresholds, standard trees tend to predict fractional numbers like 0.4 cases during zero-case months, which adds up to significant error.
 3. **Deep Learning Sequence Models (LSTM & Transformers):** Hochreiter and Schmidhuber [5] created Long Short-Term Memory (LSTM) networks with internal memory gates that remember patterns over long sequences. Cho et al. [6] introduced the Gated Recurrent Unit (GRU), which works similarly with fewer parameters. Vaswani et al. [8] introduced Transformers using self-attention. Recently, Nie et al. [7] developed PatchTST, showing that grouping time steps into small patches makes Transformers much more accurate on short, noisy time series.
 4. **Econometric Volatility & Zero-Inflated Models:** Engle [9] developed ARCH, and Bollerslev [10] developed GARCH, which model how forecast uncertainty changes over time. Cragg [11] created hurdle models, which first predict whether an event will happen at all, and then estimate how severe it will be. Taylor and Letham [12] built Prophet for business trends with seasonal harmonics.
-5. **What Makes Our Project Different:** Most past research tested only one model (like ARIMA alone or LSTM alone) on a single crop. In AgriForecast, we benchmark 19 models across 10 major crops on identical out-of-sample test data with zero data leakage, solving the zero-inflation challenge and modeling risk with GARCH cones.
+5. **What Makes Our Project Different:** Most past research tested only one model (like ARIMA alone or LSTM alone) on a single crop. In PhytoCast AI, we benchmark 19 models across 10 major crops on identical out-of-sample test data with zero data leakage, solving the zero-inflation challenge and modeling risk with GARCH cones.
 
 ---
 
@@ -226,7 +226,7 @@ Our mathematical forecasts provide clear, actionable timelines for agricultural 
 
 ### X. Summary, Limitations & Future Work
 
-Phase 3 successfully delivers an end-to-end, mathematically verified forecasting system for plant diseases. By combining simple classical models, hurdle trees, deep attention transformers, and GARCH volatility cones, AgriForecast provides reliable early warnings for Indian agriculture.
+Phase 3 successfully delivers an end-to-end, mathematically verified forecasting system for plant diseases. By combining simple classical models, hurdle trees, deep attention transformers, and GARCH volatility cones, PhytoCast AI provides reliable early warnings for Indian agriculture.
 
 **Limitations & Next Steps:**
 1. **Monthly Data Limits:** Monthly numbers hide brief 3-day humidity spikes that trigger spore germination; future work will incorporate daily satellite weather.

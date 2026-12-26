@@ -1,6 +1,6 @@
-# Central Configuration for Plant Disease Outbreak Forecasting for India
+# Central Configuration for PhytoCast AI
 project:
-  name: "Plant Disease Outbreak Forecasting Using Time-Series Analysis (India)"
+  name: "PhytoCast AI: An AI-Driven Time Series Forecasting and Early Warning Framework for Plant Pathogen Occurrences Using Historical and Climate Data"
   version: "2.0.0"
   country: "India"
   country_code: "IN"
