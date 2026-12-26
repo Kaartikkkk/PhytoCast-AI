@@ -1,6 +1,8 @@
 # ==============================================================================
 # Comprehensive Python & Time-Series Data Science .gitignore
-# Project: PhytoCast AI — Plant Pathogen Time Series Forecasting & Early Warning
+# Project: PhytoCast AI — An AI-Driven Time Series Forecasting and Early
+#          Warning Framework for Plant Pathogen Occurrences Using Historical
+#          and Climate Data
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -64,6 +66,7 @@ htmlcov/
 # ------------------------------------------------------------------------------
 # macOS
 .DS_Store
+**/.DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
@@ -112,12 +115,19 @@ ehthumbs_vista.db
 .streamlit/cache/
 
 # ------------------------------------------------------------------------------
-# 9. Logs, Runtime Artifacts & Temporary Files
+# 9. Logs, Runtime Artifacts, Packaging Staging & Temporary Files
 # ------------------------------------------------------------------------------
 logs/
 *.log
+*.out
+*.pid
 tmp/
 temp/
+.cache/
+build_staging/
+*.tmp
+*.bak
+*.orig
 
 # ------------------------------------------------------------------------------
 # 10. Local Model Checkpoints (Preserve serialized models in artifacts/)
@@ -135,16 +145,18 @@ models/*.joblib
 *.tgz
 *.rar
 *.7z
+final_submission/*.zip
 final_submission/code/*.zip
 
 # ------------------------------------------------------------------------------
 # 12. Scratch Scripts, Viva Preparation & Temporary Exports
-# (Preserves official Milestone 2 and Milestone 3 reports in reports/)
 # ------------------------------------------------------------------------------
 scratch/
 *DEFENSE_GUIDE*.pdf
 *defense_guide*.pdf
 /*.pdf
+reports/assets/inspection/
+reports/assets/final_inspection/
 
 # ------------------------------------------------------------------------------
 # 13. Data Files & Datasets
@@ -154,10 +166,25 @@ data/raw/
 data/cache/
 data/reports/
 
-# Explicitly track authoritative master dataset and benchmark results
+# Explicitly track authoritative master dataset, benchmark results & audit logs
 !data/disease_timeseries_master.csv
 !data/processed/
 !data/processed/*.json
 !data/processed/*.csv
+!results_varima_autots_audit.csv
+!results_varima_autots_audit.json
+
+# ------------------------------------------------------------------------------
+# 14. AutoML, ML Experiment & PyTorch Runtime Caches
+# ------------------------------------------------------------------------------
+mlruns/
+catboost_info/
+lightning_logs/
+wandb/
+
+# ------------------------------------------------------------------------------
+# 15. Local Docker Overrides
+# ------------------------------------------------------------------------------
+docker-compose.override.yml
 
 
