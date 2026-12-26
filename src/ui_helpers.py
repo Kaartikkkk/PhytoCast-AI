@@ -1,4 +1,4 @@
-"""Shared UI Components, Styling, and Data Loaders for Agricultural Disease Forecasting Using Time Series."""
+"""Shared UI Components, Styling, and Data Loaders for PhytoCast AI."""
 
 import base64
 import json
@@ -201,9 +201,9 @@ def render_top_navigation(active_page: str = "overview"):
     <div class="verdant-top-navbar">
         <a href="/" target="_self" class="verdant-top-brand">
             <div class="brand-icon-badge">{icon_leaf(16, "#FFFFFF")}</div>
-            <span class="brand-title">AgriForecast</span>
+            <span class="brand-title">PhytoCast AI</span>
             <span class="brand-divider">|</span>
-            <span class="brand-subtitle">Agricultural Disease Forecasting</span>
+            <span class="brand-subtitle">Plant Pathogen Early Warning</span>
         </a>
         <nav class="verdant-nav-links-wrap">
             {all_links}

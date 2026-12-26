@@ -1,4 +1,4 @@
-"""Agricultural Disease Forecasting — Modular Model Suite.
+"""PhytoCast AI — Modular Model Suite.
 
 Organized into dedicated model families:
 1. Classical Models: `src.models.classical` (AR, MA, ARIMA, SARIMA, ARIMAX, SARIMAX, Holt-Winters, Seasonal Naive)

@@ -34,7 +34,7 @@ def load_settings(config_path: str = "config/settings.yaml") -> Dict[str, Any]:
 def run_data_collection(force_download: bool = False, config_path: str = "config/settings.yaml") -> Dict[str, Any]:
     """Execute complete real-world data collection pipeline for India."""
     settings = load_settings(config_path)
-    logger.info("=== STARTING AGROCAST DATA INGESTION PIPELINE (INDIA) ===")
+    logger.info("=== STARTING PHYTOCAST AI DATA INGESTION PIPELINE (INDIA) ===")
 
     gbif_client = GBIFClient()
     weather_client = WeatherClient()

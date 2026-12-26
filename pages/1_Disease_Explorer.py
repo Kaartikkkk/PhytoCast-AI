@@ -38,7 +38,7 @@ from src.ui_helpers import (
 )
 
 st.set_page_config(
-    page_title="Disease Records — AgriForecast",
+    page_title="Disease Records — PhytoCast AI",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -58,7 +58,7 @@ if not hero_ear_b64:
 obj_hills_b64 = get_image_base64(ASSETS_DIR / "objective_hills_blended.png")
 
 # ==============================================================================
-# 1. EDITORIAL HERO BANNER (MATCHING AGRIFORECAST SPECIFICATION)
+# 1. EDITORIAL HERO BANNER (PHYTOCAST AI SPECIFICATION)
 # ==============================================================================
 hero_markup = f"""
 <div class="dashboard-hero-card" style="min-height: 180px; margin-bottom: 20px;">

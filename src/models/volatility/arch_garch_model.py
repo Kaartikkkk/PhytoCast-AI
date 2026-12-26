@@ -1,4 +1,4 @@
-"""ARCH and GARCH Volatility Models for Disease Time Series Forecasting.
+"""ARCH and GARCH Volatility Models for PhytoCast AI.
 
 Implements univariate autoregressive conditional heteroskedasticity (ARCH)
 and generalized autoregressive conditional heteroskedasticity (GARCH) models

@@ -1,6 +1,5 @@
-"""Agricultural Disease Forecasting Using Time Series.
+"""PhytoCast AI: An AI-Driven Time Series Forecasting and Early Warning Framework for Plant Pathogen Occurrences Using Historical and Climate Data.
 
-Plant Disease Outbreak Forecasting & Climate Intelligence Platform.
 Overview Page — High-impact, minimal, professional executive summary.
 """
 
@@ -11,7 +10,7 @@ import streamlit as st
 
 # Configure main app page
 st.set_page_config(
-    page_title="AgriForecast — Agricultural Disease Forecasting",
+    page_title="PhytoCast AI — Plant Pathogen Forecasting & Early Warning",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -43,7 +42,7 @@ render_top_navigation(active_page="overview")
 # Load authoritative dynamic project telemetry
 stats = get_project_telemetry()
 
-# Load tailored image assets for the AgriForecast redesign
+# Load tailored image assets for the PhytoCast AI dashboard
 hero_ear_b64 = get_image_base64(ASSETS_DIR / "hero_ear_blended.png")
 if not hero_ear_b64:
     hero_ear_b64 = get_image_base64(ASSETS_DIR / "wheat_canopy_ears.jpg")
@@ -60,7 +59,7 @@ df_rice_blast = load_monthly_series("pyricularia_oryzae")
 df_brown_spot = load_monthly_series("bipolaris_oryzae")
 
 # ==============================================================================
-# 1. HERO SECTION (MATCHING AGRIFORECAST SPECIFICATION)
+# 1. HERO SECTION (PHYTOCAST AI SPECIFICATION)
 # ==============================================================================
 hero_markup = f"""
 <div class="dashboard-hero-card">
@@ -136,7 +135,7 @@ kpi_markup = f"""
 st.html(kpi_markup)
 
 # ==============================================================================
-# 3. PROJECT OBJECTIVE CARD (MATCHING AGRIFORECAST SPECIFICATION)
+# 3. PROJECT OBJECTIVE CARD (PHYTOCAST AI SPECIFICATION)
 # ==============================================================================
 obj_markup = f"""
 <div class="project-objective-card">
@@ -270,8 +269,8 @@ st.markdown(
     <div class="verdant-footer" style="margin-top: 40px; padding: 18px 0; border-top: 1px solid rgba(82,122,80,0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: #5A665D;">
         <div style="display: flex; align-items: center; gap: 8px;">
             {icon_logo(18, "#527A50")}
-            <span style="font-family: 'Fraunces', serif; font-weight: 600; color: #102C26;">Agricultural Disease Forecasting Using Time Series</span>
-            <span>· Academic &amp; Research Portfolio Platform</span>
+            <span style="font-family: 'Fraunces', serif; font-weight: 600; color: #102C26;">PhytoCast AI</span>
+            <span>· An AI-Driven Time Series Forecasting and Early Warning Framework for Plant Pathogen Occurrences</span>
         </div>
         <div>
             Open Data: <a href="https://www.gbif.org" style="color: #527A50; text-decoration: underline;">GBIF</a> (CC-BY 4.0) •

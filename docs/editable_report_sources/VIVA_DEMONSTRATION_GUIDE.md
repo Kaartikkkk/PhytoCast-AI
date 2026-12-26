@@ -1,4 +1,4 @@
-# AgriForecast: Milestone 3 Viva & Project Demonstration Defense Guide
+# PhytoCast AI: Milestone 3 Viva & Project Demonstration Defense Guide
 
 **Subject:** Time Series Analysis & Forecasting (Semester 5)  
 **Live Production URL:** [https://kaartikkk-disease-time-series-app-bfmqmd.streamlit.app](https://kaartikkk-disease-time-series-app-bfmqmd.streamlit.app)  
@@ -16,11 +16,11 @@ When the examiners say: *"Show me your project"* or *"Demonstrate the applicatio
 ### Step 1: Homepage & Surveillance Overview (`/`)
 1. **What to click:** Open the live application.
 2. **What to show on screen:**
-   - Top navigation bar (AgriForecast branding with clean SVG icons).
+   - Top navigation bar (PhytoCast AI branding with clean SVG icons).
    - Macro surveillance KPI cards (10 Pathogens, 132 Monthly Observations, Zero Leakage).
    - Interactive historical trend plot showing Kharif vs. Rabi outbreak surges.
 3. **What to say:**
-   > *"Good morning sir. This is AgriForecast, an end-to-end time series surveillance suite tracking 10 major crop pathogens in India across 132 unbroken monthly observations from January 2015 to December 2025. All paired meteorological covariates—temperature, rainfall, and relative humidity—are strictly synchronized."*
+   > *"Good morning sir. This is PhytoCast AI, an end-to-end time series surveillance suite tracking 10 major crop pathogens in India across 132 unbroken monthly observations from January 2015 to December 2025. All paired meteorological covariates—temperature, rainfall, and relative humidity—are strictly synchronized."*
 
 ---
 

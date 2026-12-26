@@ -34,7 +34,7 @@ from src.ui_helpers import (
 )
 
 st.set_page_config(
-    page_title="Data & Methodology — AgriForecast",
+    page_title="Data & Methodology — PhytoCast AI",
     layout="wide",
     initial_sidebar_state="collapsed",
 )

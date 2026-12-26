@@ -1,6 +1,6 @@
-# AgriForecast Deployment Guide
+# PhytoCast AI Deployment Guide
 
-This guide outlines four deployment options for the **AgriForecast: Agricultural Disease Time Series Forecasting & Surveillance Suite**, ranging from instant free cloud hosting to containerized production deployment and viva live tunneling.
+This guide outlines four deployment options for **PhytoCast AI: An AI-Driven Time Series Forecasting and Early Warning Framework for Plant Pathogen Occurrences Using Historical and Climate Data**, ranging from instant free cloud hosting to containerized production deployment and viva live tunneling.
 
 ---
 
@@ -23,7 +23,7 @@ Streamlit Community Cloud is the fastest, free, and standard platform for deploy
 Ensure your repository is pushed to your GitHub account:
 ```bash
 git add .
-git commit -m "Prepare AgriForecast for Phase 3 deployment"
+git commit -m "Prepare PhytoCast AI for deployment"
 git push origin main
 ```
 
@@ -32,10 +32,10 @@ git push origin main
 2. Click **Create app** or **New app**.
 
 ### Step 3: Configure Deployment Settings
-* **Repository:** Select `your-username/Disease_time_series` (or your repo name).
+* **Repository:** Select `Kaartikkkk/PhytoCast-AI` (or your repo name).
 * **Branch:** `main` (or `master`).
 * **Main file path:** `app.py`.
-* **App URL:** (Optional) Customize your subdomain, e.g., `agriforecast-bennett.streamlit.app`.
+* **App URL:** (Optional) Customize your subdomain, e.g., `phytocast-ai.streamlit.app`.
 
 ### Step 4: Advanced Settings (Python Version)
 Under **Advanced settings**:
@@ -70,15 +70,15 @@ Hugging Face Spaces provides 2 vCPU and 16 GB of memory for free, ideal for runn
 
 ## Method 3: Containerized Deployment via Docker
 
-A production-ready [Dockerfile](file:///Users/Kartikkk/Documents/SEM-5/TIME%20SERIES/Disease_time_series/Dockerfile) is included in the project root.
+A production-ready `Dockerfile` is included in the project root.
 
 ### Local Docker Build & Run:
 ```bash
 # 1. Build the Docker image
-docker build -t agriforecast:latest .
+docker build -t phytocast-ai:latest .
 
 # 2. Run the container on port 8501
-docker run -d -p 8501:8501 --name agriforecast_app agriforecast:latest
+docker run -d -p 8501:8501 --name phytocast_ai_app phytocast-ai:latest
 
 # 3. Verify in browser:
 # http://localhost:8501
@@ -92,8 +92,8 @@ docker run -d -p 8501:8501 --name agriforecast_app agriforecast:latest
   4. Port: `8501`. Click **Deploy**.
 * **Google Cloud Run (Serverless Container):**
   ```bash
-  gcloud builds submit --tag gcr.io/<PROJECT_ID>/agriforecast
-  gcloud run deploy agriforecast --image gcr.io/<PROJECT_ID>/agriforecast --port 8501 --allow-unauthenticated
+  gcloud builds submit --tag gcr.io/<PROJECT_ID>/phytocast-ai
+  gcloud run deploy phytocast-ai --image gcr.io/<PROJECT_ID>/phytocast-ai --port 8501 --allow-unauthenticated
   ```
 
 ---
